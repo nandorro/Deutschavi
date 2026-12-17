@@ -80,7 +80,8 @@ const Efectos = (() => {
       if (ok) {
         const racha = U.marcadorDe(juego).r;
         const [x, y] = centro(); chispas(x, y);
-        if (racha > 0 && racha % 5 === 0) { victoria(); fanfarria(); toast(`🎉 ¡${racha} seguidos! · ${racha} in Folge!`); } else acierto();
+        if (racha > 0 && racha % 5 === 0) { victoria(); fanfarria(); toast(`🎉 ¡${racha} seguidos! · ${racha} in Folge!`); }
+        else if (racha === 3) { victoria(2600); acierto(); toast("✨ ¡3 seguidos! · 3 in Folge!"); } else acierto();
       } else fallo();
     }, 30);
   }
