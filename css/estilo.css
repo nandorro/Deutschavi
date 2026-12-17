@@ -127,3 +127,7 @@ input[type=text]:focus, select:focus { outline: none; border-color: var(--teal);
 .tabla { border-collapse: collapse; width: 100%; font-size: .85rem; }
 .tabla th, .tabla td { padding: .4rem .55rem; text-align: left; white-space: nowrap; border-bottom: 1px solid #e3f0f1; }
 .tabla thead th { position: sticky; top: 0; background: var(--menta); color: var(--teal-osc); }
+
+/* Weihnachten: acceso a la web de Navidad (Kreuzworträtsel + Adventskalender) */
+.juego.navidad { background: linear-gradient(135deg, #fff4f4, #eaf7ee); border: 2px solid #b3202a; }
+.juego.navidad .texto { color: #5a2b2b; }

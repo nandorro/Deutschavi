@@ -67,3 +67,7 @@ npm i jsdom && node tests/test_juegos.js && node tests/test_registro.js   # jueg
 ```
 
 > Existe también una versión en Python (Streamlit) con los mismos juegos, guardada en local en la carpeta `Deutschavi_python`.
+
+## Weihnachten
+
+Primera opción del menú: abre la web de Navidad (Kreuzworträtsel + Adventskalender), repositorio `nandorro/Kreuzwortratsel`: https://nandorro.github.io/Kreuzwortratsel/

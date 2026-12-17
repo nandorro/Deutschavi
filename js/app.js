@@ -10,6 +10,8 @@ function cabecera(titulo, subtitulo) {
 }
 
 const JUEGOS = [
+  { id: "weihnachten", titulo: "Weihnachten", icono: "🎄", externo: "https://nandorro.github.io/Kreuzwortratsel/",
+    texto: "Navidad en alemán: sopa de letras con 22 palabras (Kreuzworträtsel) y el Adventskalender con microrrelatos. ¡Con música de villancico!" },
   { id: "numeros", titulo: "Números", icono: "🔢", texto: "Te aparece una cifra y la escribes en alemán. Si fallas, verás en rojo las letras que se te escaparon." },
   { id: "verbos", titulo: "Verbos separables", icono: "🧩", texto: "Completa la frase con el prefijo que se va al final (aufstehen → ich stehe … auf)." },
   { id: "frases", titulo: "Frases desordenadas", icono: "🧵", texto: "Ordena las palabras para formar la frase correcta (¡y recuerda dónde va el verbo!)." },
@@ -37,7 +39,7 @@ function inicio(el) {
        cada ejercicio sale del temario, sin sorpresas. Equivocarse forma parte del tratamiento. ¡Ánimo!</p>
     <div class="aviso-info">🩺 Contenido desbloqueado: <b>semana ${SEMANA_ACTUAL}</b>.
        Cada semana se añade material nuevo a medida que avanzáis.</div>` +
-    JUEGOS.filter((j) => (j.semana || 1) <= SEMANA_ACTUAL).map((j) => `<a class="juego" href="#/${j.id}">
+    JUEGOS.filter((j) => (j.semana || 1) <= SEMANA_ACTUAL).map((j) => `<a class="juego${j.externo ? " navidad" : ""}" href="${j.externo || "#/" + j.id}"${j.externo ? ' target="_blank" rel="noopener"' : ""}>
         <span class="icono">${j.icono}</span>
         <span><b>${U.esc(j.titulo)}</b><br><span class="texto">${U.esc(j.texto)}</span></span>
         <span class="flecha">›</span></a>`).join("") +
@@ -71,7 +73,7 @@ async function recargar() {
 function navegar() {
   const main = document.getElementById("app");
   const id = (location.hash || "#/").replace(/^#\/?/, "");
-  const juego = JUEGOS.find((j) => j.id === id && (j.semana || 1) <= SEMANA_ACTUAL);
+  const juego = JUEGOS.find((j) => j.id === id && !j.externo && (j.semana || 1) <= SEMANA_ACTUAL);
   if (juego) { Registro.evento("juego", juego.titulo); Juegos[juego.id].iniciar(main); } else inicio(main);
   window.scrollTo(0, 0);
 }
