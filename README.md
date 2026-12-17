@@ -74,3 +74,6 @@ Primera opción del menú: abre la web de Navidad (Kreuzworträtsel + Adventskal
 
 ## Gráficos (v8)
 Iconos vectoriales por juego (js/iconos.js), cabecera ilustrada con ECG animado, tarjetas con relieve y botones con degradado (css/estilo.css, final).
+
+## Efectos (v9)
+Sonido y luces al acertar/fallar, onda al pulsar botones y victoria con confeti y fuegos cada 5 aciertos seguidos (js/efectos.js). El altavoz 🔊/🔇 arriba a la derecha los silencia; activado por defecto.

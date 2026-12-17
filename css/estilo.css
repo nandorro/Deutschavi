@@ -176,3 +176,17 @@ body { background: radial-gradient(1200px 500px at 50% -120px, #d6f0f1 0%, rgba(
 @keyframes aparece { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .modal { border-radius: 22px; }
 @media (prefers-reduced-motion: reduce) { .cabecera svg polyline { animation: none; stroke-dashoffset: 0; } .resultado { animation: none; } .juego { transition: none; } }
+
+/* ---- efectos (v9): altavoz, botones pulsados, chispas y aviso */
+#btn-sonido { position: fixed; top: calc(10px + env(safe-area-inset-top)); right: calc(12px + env(safe-area-inset-right)); width: 40px; height: 40px;
+  border-radius: 50%; border: 2px solid var(--teal); background: rgba(255,255,255,.94); font-size: 1.15rem; line-height: 1; cursor: pointer; z-index: 60;
+  box-shadow: 0 2px 8px rgba(14,124,134,.3); padding: 0; }
+#btn-sonido:active { background: var(--menta); }
+.pulsa { animation: pulsa .5s ease-out; }
+@keyframes pulsa { 0% { box-shadow: 0 0 0 0 rgba(23,162,168,.65); } 70% { box-shadow: 0 0 0 14px rgba(23,162,168,0); } 100% { } }
+.btn:active:not(:disabled), .chip:active, .seg:active { transform: scale(.96); }
+.chispa { position: fixed; z-index: 150; pointer-events: none; transform: translate(-50%,-50%); animation: chispa 1.4s ease-out forwards; color: #0e7c86; }
+@keyframes chispa { 0% { opacity: 1; transform: translate(-50%,-50%) scale(.4); } 20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy) + 50px)) rotate(var(--r)) scale(1); } }
+.toast-efecto { position: fixed; left: 50%; top: 70px; transform: translateX(-50%); z-index: 210; background: linear-gradient(135deg, #fff8e1, #ffe9a8);
+  color: #5a3b00; border: 2px solid #f2c14e; border-radius: 14px; padding: .6rem 1rem; font-weight: 700; box-shadow: 0 8px 22px rgba(0,0,0,.25); animation: aparece .3s ease-out; text-align: center; }
