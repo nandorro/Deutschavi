@@ -40,7 +40,7 @@ function inicio(el) {
     <div class="aviso-info">🩺 Contenido desbloqueado: <b>semana ${SEMANA_ACTUAL}</b>.
        Cada semana se añade material nuevo a medida que avanzáis.</div>` +
     JUEGOS.filter((j) => (j.semana || 1) <= SEMANA_ACTUAL).map((j) => `<a class="juego${j.externo ? " navidad" : ""}" href="${j.externo || "#/" + j.id}"${j.externo ? ' target="_blank" rel="noopener"' : ""}>
-        <span class="icono">${j.icono}</span>
+        ${Iconos.ficha(j.id, j.icono)}
         <span><b>${U.esc(j.titulo)}</b><br><span class="texto">${U.esc(j.texto)}</span></span>
         <span class="flecha">›</span></a>`).join("") +
     `<p class="nota centro">Bis bald! — ¡Hasta pronto!</p>` +

@@ -131,3 +131,48 @@ input[type=text]:focus, select:focus { outline: none; border-color: var(--teal);
 /* Weihnachten: acceso a la web de Navidad (Kreuzworträtsel + Adventskalender) */
 .juego.navidad { background: linear-gradient(135deg, #fff4f4, #eaf7ee); border: 2px solid #b3202a; }
 .juego.navidad .texto { color: #5a2b2b; }
+
+/* ---- Mejora gráfica (v8): cabecera ilustrada, fichas con iconos vectoriales, tarjetas con relieve */
+body { background: radial-gradient(1200px 500px at 50% -120px, #d6f0f1 0%, rgba(243,250,250,0) 70%), var(--fondo); }
+.cabecera { position: relative; overflow: hidden;
+  background: radial-gradient(260px 160px at 92% 10%, rgba(255,255,255,.22), rgba(255,255,255,0) 70%),
+    radial-gradient(180px 120px at 5% 110%, rgba(0,60,70,.35), rgba(0,0,0,0) 70%),
+    linear-gradient(135deg, #0a6770 0%, #0e7c86 45%, #1bb0b2 100%);
+  box-shadow: 0 10px 26px rgba(14,124,134,.3), inset 0 1px 0 rgba(255,255,255,.35); }
+.cabecera::after { content: ""; position: absolute; right: -26px; top: -26px; width: 120px; height: 120px; border-radius: 50%;
+  border: 14px solid rgba(255,255,255,.1); }
+.cabecera h1 { text-shadow: 0 2px 6px rgba(0,50,60,.3); letter-spacing: .01em; }
+.cabecera svg { position: relative; opacity: .9; filter: drop-shadow(0 0 4px rgba(255,255,255,.6)); }
+.cabecera svg polyline { stroke-dasharray: 560; stroke-dashoffset: 560; animation: latido 2.6s ease-out .1s forwards; }
+@keyframes latido { to { stroke-dashoffset: 0; } }
+.cruz { background: linear-gradient(160deg, #fff, #ffe9ec); box-shadow: 0 3px 8px rgba(0,40,50,.3), inset 0 -2px 0 rgba(214,41,62,.25); }
+
+.juego { position: relative; border: 1px solid var(--borde); border-left-width: 1px; border-radius: 18px; overflow: hidden;
+  background: linear-gradient(180deg, #fff, #f6fcfc); padding: .85rem 1rem .85rem .9rem;
+  box-shadow: 0 1px 2px rgba(14,124,134,.1), 0 8px 18px -8px rgba(14,124,134,.28); transition: transform .15s, box-shadow .15s; }
+.juego::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: linear-gradient(var(--teal), #17a2a8); }
+@media (hover: hover) { .juego:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(14,124,134,.12), 0 14px 26px -10px rgba(14,124,134,.38); } }
+.juego .icono.ficha-svg { flex: none; width: 54px; height: 54px; display: block;
+  filter: drop-shadow(0 4px 6px rgba(10,60,70,.3)); }
+.juego .icono.ficha-svg svg { width: 100%; height: 100%; display: block; }
+.juego .flecha { width: 30px; height: 30px; border-radius: 50%; background: var(--menta); display: inline-flex; align-items: center;
+  justify-content: center; font-size: 1.3rem; line-height: 1; padding-bottom: 3px; flex: none; }
+.juego.navidad { background: linear-gradient(135deg, #fff2f2, #e9f7ee); border: 1px solid #d9a3a8; }
+.juego.navidad::before { background: linear-gradient(#c4222e, #1f8a4c); }
+
+.tarjeta { border-radius: 18px; border-left-width: 1px; position: relative; background: linear-gradient(180deg, #fff, #f7fcfc);
+  box-shadow: 0 1px 2px rgba(14,124,134,.1), 0 8px 18px -10px rgba(14,124,134,.3); }
+.tarjeta::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 5px; border-radius: 0 4px 4px 0; background: linear-gradient(var(--teal), #17a2a8); }
+.numero-grande { background: linear-gradient(135deg, #0a5c64, #1bb0b2); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.aviso-info { background: linear-gradient(135deg, #e1f2f2, #eefafa); border: 1px solid #bfe3e5; border-radius: 14px; }
+.btn { border-radius: 14px; box-shadow: 0 2px 0 rgba(14,124,134,.18); transition: transform .08s, box-shadow .15s; }
+.btn.primario { background: linear-gradient(180deg, #14929c, #0b6c75); border-color: #0b6c75; box-shadow: 0 4px 10px rgba(14,124,134,.35), inset 0 1px 0 rgba(255,255,255,.3); }
+.chip { border-radius: 14px; box-shadow: 0 2px 0 rgba(14,124,134,.15); }
+.chip.marcada, .seg.activo { background: linear-gradient(180deg, #14929c, #0b6c75); }
+.ficha { background: linear-gradient(180deg, #14929c, #0b6c75); box-shadow: 0 2px 5px rgba(14,124,134,.35); }
+.marcador div { background: linear-gradient(180deg, #e8f6f6, #d6eeee); box-shadow: inset 0 1px 0 #fff; }
+.resultado { animation: aparece .25s ease-out; box-shadow: 0 6px 16px -10px rgba(0,0,0,.25); }
+.resultado.ok { background: linear-gradient(135deg, #e6f6ee, #f2fbf6); }
+@keyframes aparece { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.modal { border-radius: 22px; }
+@media (prefers-reduced-motion: reduce) { .cabecera svg polyline { animation: none; stroke-dashoffset: 0; } .resultado { animation: none; } .juego { transition: none; } }
