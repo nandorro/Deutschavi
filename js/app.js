@@ -11,7 +11,7 @@ function cabecera(titulo, subtitulo) {
 
 const JUEGOS = [
   { id: "weihnachten", titulo: "Weihnachten", icono: "🎄", externo: "https://nandorro.github.io/Kreuzwortratsel/",
-    texto: "Finde 22 Wörter. Lies jeden Tag eine Geschichte. · Sopa de letras con 22 palabras y calendario de Adviento (una puerta nueva cada día). Con pistas, instrucciones en alemán A1 y villancicos." },
+    texto: "Finde 22 Wörter. Lies jeden Tag eine Geschichte. · Sopa de letras con 22 palabras y calendario de Adviento (una puerta nueva cada día) que desde el 25 de diciembre pasa a ser el Weihnachtskalender (oro y plata, cuentos famosos en alemán B2). Con pistas, villancicos y, en la 4.ª vela, dulces típicos con fotos." },
   { id: "numeros", titulo: "Números", icono: "🔢", texto: "Te aparece una cifra y la escribes en alemán. Si fallas, verás en rojo las letras que se te escaparon." },
   { id: "verbos", titulo: "Verbos separables", icono: "🧩", texto: "Completa la frase con el prefijo que se va al final (aufstehen → ich stehe … auf)." },
   { id: "frases", titulo: "Frases desordenadas", icono: "🧵", texto: "Ordena las palabras para formar la frase correcta (¡y recuerda dónde va el verbo!)." },

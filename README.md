@@ -70,7 +70,7 @@ npm i jsdom && node tests/test_juegos.js && node tests/test_registro.js   # jueg
 
 ## Weihnachten
 
-Primera opción del menú: abre la web de Navidad (Kreuzworträtsel + Adventskalender), repositorio `nandorro/Kreuzwortratsel`: https://nandorro.github.io/Kreuzwortratsel/
+Primera opción del menú: abre la web de Navidad (Kreuzworträtsel + Adventskalender, y desde el 25.12. el Weihnachtskalender; galería de dulces en la 4.ª vela), repositorio `nandorro/Kreuzwortratsel`: https://nandorro.github.io/Kreuzwortratsel/
 
 ## Gráficos (v8)
 Iconos vectoriales por juego (js/iconos.js), cabecera ilustrada con ECG animado, tarjetas con relieve y botones con degradado (css/estilo.css, final).
